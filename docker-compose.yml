@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  client:
+    build: ./Examen
+    image: client_examen
+    container_name: client_examen
+    
+
+  noano:
+    image: eclipse-mosquitto:latest
+    container_name: noano
+    ports:
+      - "1883:1883"
+    restart: always
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered
+    ports:
+      - "1880:1880"
+    volumes:
+      - node-red-data:/data
+    restart: always
+
+volumes:
+  node-red-data:
